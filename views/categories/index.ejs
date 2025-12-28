@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome to Esther farm Produce Store 🧺</title>
+    <link href="/css/style.css" rel="stylesheet">
+</head>
+<body>
+    <%- include('../partials/navbar') %>
+    <div class="container">
+        <p class="subtitle"> Welcome to Esther Farm produce Store</p>
+        <h1> Categories</h1>
+        <ul class="list">
+            <li class="list-item">
+            <% categories.forEach(category => { %>
+              <strong><%= category.name %></strong> -
+             <%= category.description %>
+             <a class="btn-link" href='/items/<%= category.id %>'>View Items</a>
+            <%  }); %>
+        </li>
+        </ul>
+
+    </div>
+    <%- include('../partials/footer') %>
+</body>
+</html>

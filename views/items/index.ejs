@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Items in <%= categoryName %> | Esther Farm Produce Store</title>
+  <link href="/css/style.css" rel="stylesheet">
+</head>
+<body>
+  <%- include('../partials/navbar') %>
+  <div class="container">
+  <h1>Items in <%= categoryName %></h1>
+
+  <a   class="btn" href="/items/create">Add New Item</a>
+
+  <ul>
+    <% items.forEach(item => { %>
+      <li>
+        <%= item.name %> - Qty: <%= item.quantity %> - Price: $<%= item.price %>
+
+        <a href="/items/<%= item.id %>/edit">Edit</a>
+
+        <form action="/items/<%= item.id %>/delete" method="POST" class="inline-form">
+          <button class="danger-btn" type="submit">Delete</button>
+        </form>
+      </li>
+    <% }) %>
+  </ul>
+
+  <a   class="back-link"   href="/">Back to Categories List</a>
+  <%- include('../partials/footer') %>
+</div>
+</body>
+</html>

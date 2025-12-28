@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome to Esther Farm Produce store | create</title>
+    <link href="/css/style.css" rel="stylesheet">
+
+</head>
+<body>
+    <%- include('../partials/navbar') %>
+    <div class="container">
+        <form action="/categories" method="post" class="form-card">
+
+            <label for="categoryName">Category Name</label>
+            <input type="text" name="categoryName" id="category" required>
+
+            <label for="description">Description</label>
+            <textarea  name='description' rows="4" cols="6"  placeholder="Type your description here.."> </textarea>
+
+            <button type="submit">Submit</button>
+
+        </form>
+        <a href="/">Back to Categories List</a>
+
+    </div>
+    <%- include('../partials/footer') %>
+</body>
+</html>

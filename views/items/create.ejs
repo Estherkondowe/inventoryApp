@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Create Item | Esther Farm Produce Store</title>
+  <link href="/css/style.css" rel="stylesheet">
+</head>
+<body>
+  <%- include('../partials/navbar') %>
+  <div class="container">
+  <h1>Create Item</h1>
+  <form action="/items/create" method="POST" class="form-card">
+    <label for="itemName">Item Name</label>
+    <input type="text" name="itemName" id="itemName" required>
+
+    <label for="quantity">Quantity</label>
+    <input type="number" name="quantity" id="quantity" required>
+
+    <label for="price">Price</label>
+    <input type="number" name="price" id="price" step="0.01" required>
+
+    <label for="categoryId">Category</label>
+    <select name="categoryId" id="categoryId" required>
+      <% categories.forEach(category => { %>
+        <option value="<%= category.id %>"><%= category.name %></option>
+      <% }) %>
+    </select>
+
+    <button type="submit">Submit</button>
+  </form>
+  <br>
+  <a  class="back-link"    href="/">Back to Categories List</a>
+</div>
+<%- include('../partials/footer') %>
+</body>
+</html>
